@@ -31,7 +31,14 @@ Do not style an action as navigation or navigation as an action merely to achiev
 
 Changing from bottom navigation to rail/drawer is a presentation change, not permission to redefine the app architecture.
 
-Test: - compact, - breakpoint boundaries, - landscape, - resizable windows, - keyboard/pointer navigation, - restoration after resize.
+Test:
+
+- compact
+- breakpoint boundaries
+- landscape
+- resizable windows
+- keyboard/pointer navigation
+- restoration after resize
 
 ## Review questions
 

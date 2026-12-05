@@ -27,13 +27,24 @@ Material 3 organizes type into five semantic groups with Large, Medium, and Smal
 
 ## Hierarchy guidance
 
-A screen should normally establish: 1. the screen or destination identity, 2. major content sections, 3. item/component titles, 4. reading content, 5. metadata and control labels.
+A screen should normally establish:
+
+1. the screen or destination identity
+2. major content sections
+3. item/component titles
+4. reading content
+5. metadata and control labels
 
 Do not create hierarchy using font size alone. Combine typography with spacing, containment, color roles, and position.
 
 ## Expressive typography
 
-When M3 Expressive is appropriate: - emphasize a small number of high-value moments, - use contrast in scale or weight to improve discovery, - keep routine forms, settings, and dense data calmer, - preserve text recognition and reading order.
+When M3 Expressive is appropriate:
+
+- emphasize a small number of high-value moments
+- use contrast in scale or weight to improve discovery
+- keep routine forms, settings, and dense data calmer
+- preserve text recognition and reading order
 
 ## Review questions
 

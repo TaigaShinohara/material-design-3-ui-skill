@@ -27,8 +27,12 @@ require(frontmatter_match is not None, "SKILL.md frontmatter is malformed")
 frontmatter = frontmatter_match.group(1) if frontmatter_match else ""
 require(re.search(r"(?m)^name:\s*material-design-3-ui\s*$", frontmatter) is not None,
         "SKILL.md name must be material-design-3-ui")
-require(re.search(r"(?m)^\s*version:\s*1\.1\.1\s*$", frontmatter) is not None,
-        "SKILL.md version must be 1.1.1")
+version_match = re.search(r"(?m)^\s*version:\s*(\d+\.\d+\.\d+)\s*$", frontmatter)
+require(version_match is not None, "SKILL.md frontmatter must declare a semantic version")
+version = version_match.group(1) if version_match else ""
+changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8") if (ROOT / "CHANGELOG.md").exists() else ""
+require(re.search(rf"##\s*\\?\[{re.escape(version)}\\?\]", changelog) is not None,
+        f"CHANGELOG.md has no entry for version {version}")
 require(re.search(r"(?m)^description:\s*\S", frontmatter) is not None,
         "SKILL.md description is required")
 
@@ -90,8 +94,56 @@ for installer in ["install.sh", "install.ps1"]:
     for agent in agents:
         require(agent in installer_text.lower(), f"{installer} is missing supported agent: {agent}")
 
+# Package integrity manifest must match the files exactly.
+sys.path.insert(0, str(ROOT / "tests"))
+import update_checksums  # noqa: E402
+
+sums = ROOT / "skill-files.sha256"
+require(sums.is_file(), "skill-files.sha256 is missing (run python tests/update_checksums.py)")
+if sums.is_file():
+    require(sums.read_text(encoding="utf-8") == update_checksums.render(),
+            "skill-files.sha256 is stale (run python tests/update_checksums.py)")
+
+# Content hygiene for every packaged markdown file.
+for rel in manifest:
+    p = ROOT / rel
+    if not p.is_file() or p.suffix != ".md":
+        continue
+    body = p.read_text(encoding="utf-8")
+    in_code = False
+    for n, line in enumerate(body.splitlines(), 1):
+        if line.startswith("```"):
+            in_code = not in_code
+        if in_code or line.startswith("|"):
+            continue
+        if re.search(r":\s+- \S.* - \S", line):
+            errors.append(f"{rel}:{n}: list collapsed onto one line")
+    require("X post" not in body and "this workspace" not in body.lower(),
+            f"{rel}: contains personal workspace notes")
+    require(not re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", body),
+            f"{rel}: packaged references must be English-only")
+
+# Installers must allow repo override and must not point at a hardcoded foreign repo.
+for installer in ["install.sh", "install.ps1"]:
+    t = (ROOT / installer).read_text(encoding="utf-8")
+    require("MD3_SKILL_REPO" in t, f"{installer} must honour MD3_SKILL_REPO")
+    require("skill-files.sha256" in t, f"{installer} must verify skill-files.sha256")
+
+# Grader self-test: known-good fixtures pass, known-bad fixtures fail.
+import subprocess  # noqa: E402
+
+for kind, expect in (("pass", "pass"), ("fail", "fail")):
+    r = subprocess.run(
+        [sys.executable, str(ROOT / "tests" / "grade_responses.py"),
+         str(ROOT / "tests" / "fixtures" / kind), "--expect", expect],
+        capture_output=True, text=True,
+    )
+    require(r.returncode == 0, f"grader self-test failed for fixtures/{kind}:\n{r.stdout}{r.stderr}")
+
 case_files = sorted((ROOT / "tests" / "cases").glob("*.md"))
 require(len(case_files) >= 6, "Expected at least 6 behavioral evaluation cases")
+for case in case_files:
+    require("```json" in case.read_text(encoding="utf-8"), f"{case.name}: missing automated checks block")
 
 if errors:
     print("Validation failed:")

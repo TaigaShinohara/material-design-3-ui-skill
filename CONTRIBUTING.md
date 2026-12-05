@@ -79,6 +79,15 @@ When editing it:
 - distinguish timeless design principles from version-sensitive implementation details
 - add a verification note when guidance may change with library releases
 
+## Before opening a pull request
+
+```bash
+python tests/update_checksums.py   # after editing any file in skill-files.txt
+python tests/validate_skill.py
+```
+
+Bump `version` in `SKILL.md` and add a `CHANGELOG.md` entry for any change to skill behavior. Numeric values copied from a source must name the source and check date; third-party material must be labelled as such.
+
 ## Source quality
 
 Preferred sources, in order:

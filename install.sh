@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="skydashnet/material-design-3-ui-skill"
+REPO="${MD3_SKILL_REPO:-TaigaShinohara/material-design-3-ui-skill}"
 REF="${MD3_SKILL_REF:-main}"
 SKILL_ID="material-design-3-ui"
 MODE="all"
@@ -27,7 +27,10 @@ Options:
   -h, --help            Show this help
 
 Environment:
-  MD3_SKILL_REF         Git ref used for remote downloads (default: main)
+  MD3_SKILL_REPO        GitHub owner/name used for remote downloads
+                        (default: TaigaShinohara/material-design-3-ui-skill)
+  MD3_SKILL_REF         Git tag, branch, or commit used for remote downloads
+                        (default: main; pin a release tag for reproducible installs)
   OPENCLAW_STATE_DIR    Optional OpenClaw state-directory override
 EOF
 }
@@ -61,6 +64,9 @@ case "$(uname -s 2>/dev/null || true)" in
   MINGW*|MSYS*|CYGWIN*) OS="Windows" ;;
   *) OS="Unix" ;;
 esac
+
+[[ "$REPO" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ ]] || { echo "error: invalid MD3_SKILL_REPO (expected owner/name): $REPO" >&2; exit 2; }
+[[ "$REF" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "error: invalid MD3_SKILL_REF: $REF" >&2; exit 2; }
 
 HOME_DIR="${HOME:?HOME is not set}"
 TMP_DIR=""
@@ -104,6 +110,32 @@ check_package_path() {
   done
 }
 
+# Integrity check for remote installs: guards against truncated or mismatched
+# downloads. It is not authenticity; pin MD3_SKILL_REF to a release tag for that.
+sha256_of() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1
+  elif command -v shasum >/dev/null 2>&1; then shasum -a 256 "$1" | cut -d' ' -f1
+  else return 1; fi
+}
+
+verify_checksums() {
+  local sums="${PACKAGE_ROOT}/skill-files.sha256" hash rel
+  download "${BASE_URL}/skill-files.sha256" "$sums"
+  if ! sha256_of "$sums" >/dev/null 2>&1; then
+    echo "warning: no sha256 tool found; skipping integrity check." >&2
+    return 0
+  fi
+  while IFS= read -r rel || [[ -n "$rel" ]]; do
+    rel="${rel%$'\r'}"
+    rel="${rel#"${rel%%[![:space:]]*}"}"
+    rel="${rel%"${rel##*[![:space:]]}"}"
+    [[ -z "$rel" || "$rel" == \#* ]] && continue
+    hash="$(awk -v f="$rel" '$2 == f { print $1 }' "$sums")"
+    [[ -n "$hash" ]] || { echo "error: no checksum for $rel" >&2; exit 1; }
+    [[ "$(sha256_of "${PACKAGE_ROOT}/${rel}")" == "$hash" ]] || { echo "error: checksum mismatch: $rel" >&2; exit 1; }
+  done < "$MANIFEST"
+}
+
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || true)"
 if [[ -z "${SOURCE}" && -n "${SCRIPT_DIR}" && -f "${SCRIPT_DIR}/SKILL.md" ]]; then
   SOURCE="${SCRIPT_DIR}/SKILL.md"
@@ -133,6 +165,8 @@ else
     check_package_path "$rel"
     download "${BASE_URL}/${rel}" "${PACKAGE_ROOT}/${rel}"
   done < "$MANIFEST"
+
+  verify_checksums
 
   SOURCE="${PACKAGE_ROOT}/SKILL.md"
 fi

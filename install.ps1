@@ -11,8 +11,10 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$Repo = "skydashnet/material-design-3-ui-skill"
+$Repo = if ($env:MD3_SKILL_REPO) { $env:MD3_SKILL_REPO } else { "TaigaShinohara/material-design-3-ui-skill" }
 $Ref = if ($env:MD3_SKILL_REF) { $env:MD3_SKILL_REF } else { "main" }
+if ($Repo -notmatch '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$') { throw "Invalid MD3_SKILL_REPO (expected owner/name): $Repo" }
+if ($Ref -notmatch '^[A-Za-z0-9._/-]+$') { throw "Invalid MD3_SKILL_REF: $Ref" }
 $SkillId = "material-design-3-ui"
 $HomeDir = [Environment]::GetFolderPath("UserProfile")
 
@@ -85,6 +87,19 @@ try {
             $out = Join-Path $packageRoot ($rel -replace '/', [IO.Path]::DirectorySeparatorChar)
             New-Item -ItemType Directory -Path (Split-Path -Parent $out) -Force | Out-Null
             Invoke-WebRequest -UseBasicParsing -Uri "$baseUrl/$rel" -OutFile $out
+        }
+
+        # Integrity check (truncated/mismatched downloads). Pin MD3_SKILL_REF to a tag for authenticity.
+        $sumsPath = Join-Path $packageRoot "skill-files.sha256"
+        Invoke-WebRequest -UseBasicParsing -Uri "$baseUrl/skill-files.sha256" -OutFile $sumsPath
+        $sums = @{}
+        foreach ($line in Get-Content -LiteralPath $sumsPath) {
+            if ($line -match '^([0-9a-fA-F]{64})\s+\*?(\S+)$') { $sums[$Matches[2]] = $Matches[1].ToLower() }
+        }
+        foreach ($rel in $remoteFiles) {
+            if (-not $sums.ContainsKey($rel)) { throw "No checksum for $rel" }
+            $p = Join-Path $packageRoot ($rel -replace '/', [IO.Path]::DirectorySeparatorChar)
+            if ((Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash.ToLower() -ne $sums[$rel]) { throw "Checksum mismatch: $rel" }
         }
 
         $Source = Join-Path $packageRoot "SKILL.md"

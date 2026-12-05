@@ -7,6 +7,7 @@ references/component-selection.md
 references/expressiveui-swiftui.md
 references/feedback-and-overlays.md
 references/forms-and-input.md
+references/implementation-examples.md
 references/m3-expressive.md
 references/motion.md
 references/navigation.md

@@ -6,7 +6,7 @@
 
 A reusable **Agent Skill** that helps AI design and coding agents create, review, and implement interfaces using **Material Design 3**, **Material You**, and optional **Material 3 Expressive** principles.
 
-[![Material Design 3](https://img.shields.io/badge/Material_Design-3-6750A4?style=flat-square&logo=materialdesign&logoColor=white)](https://m3.material.io/) [![Skill Version](https://img.shields.io/badge/skill-v1.1.1-1f6feb?style=flat-square)](CHANGELOG.md) [![Supported Agents](https://img.shields.io/badge/agents-7-0f9d58?style=flat-square)](#supported-agents) [![GitHub stars](https://img.shields.io/github/stars/skydashnet/material-design-3-ui-skill?style=flat-square&logo=github&label=stars)](https://github.com/skydashnet/material-design-3-ui-skill/stargazers) [![GitHub forks](https://img.shields.io/github/forks/skydashnet/material-design-3-ui-skill?style=flat-square&logo=github&label=forks)](https://github.com/skydashnet/material-design-3-ui-skill/forks) [![License](https://img.shields.io/github/license/skydashnet/material-design-3-ui-skill?style=flat-square&label=license)](LICENSE)
+[![Material Design 3](https://img.shields.io/badge/Material_Design-3-6750A4?style=flat-square&logo=materialdesign&logoColor=white)](https://m3.material.io/) [![Skill Version](https://img.shields.io/badge/skill-v1.2.0-1f6feb?style=flat-square)](CHANGELOG.md) [![Supported Agents](https://img.shields.io/badge/agents-7-0f9d58?style=flat-square)](#supported-agents) [![GitHub stars](https://img.shields.io/github/stars/TaigaShinohara/material-design-3-ui-skill?style=flat-square&logo=github&label=stars)](https://github.com/TaigaShinohara/material-design-3-ui-skill/stargazers) [![GitHub forks](https://img.shields.io/github/forks/TaigaShinohara/material-design-3-ui-skill?style=flat-square&logo=github&label=forks)](https://github.com/TaigaShinohara/material-design-3-ui-skill/forks) [![License](https://img.shields.io/github/license/TaigaShinohara/material-design-3-ui-skill?style=flat-square&label=license)](LICENSE)
 
 **Claude Code · OpenAI Codex · Google Antigravity · Kiro · OpenCode · Hermes Agent · OpenClaw**
 
@@ -19,15 +19,17 @@ A reusable **Agent Skill** that helps AI design and coding agents create, review
 **macOS / Linux**
 
 ``` bash
-curl -fsSL https://raw.githubusercontent.com/skydashnet/material-design-3-ui-skill/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/TaigaShinohara/material-design-3-ui-skill/main/install.sh | bash
 ```
 
 **Windows PowerShell**
 
 ``` powershell
-irm https://raw.githubusercontent.com/skydashnet/material-design-3-ui-skill/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/TaigaShinohara/material-design-3-ui-skill/main/install.ps1 | iex
 ```
 
+> **Reproducible installs:** `main` moves. Pin a release tag or commit with `MD3_SKILL_REF=<tag>` (PowerShell: `$env:MD3_SKILL_REF = "<tag>"`). Use `MD3_SKILL_REPO=<owner>/<name>` to install from a fork. Remote installs verify every file against `skill-files.sha256`; that detects truncated or mismatched downloads, while pinning a tag is what protects against upstream changes.
+>
 > The installer distributes the same portable skill package to the supported global agent locations. It does **not** install, authenticate, configure, or launch any AI agent.
 
 ------------------------------------------------------------------------
@@ -50,7 +52,7 @@ This is not a collection of pretty defaults. It is a **decision system for AI ag
 
 ## Highlights
 
-- **Progressive disclosure** — a compact `SKILL.md` routes agents to 13 focused references only when needed.
+- **Progressive disclosure** — a compact `SKILL.md` routes agents to 15 focused references only when needed.
 - **Semantic component rules** — buttons, FABs, chips, navigation, forms, feedback, surfaces, and more are selected by purpose.
 - **Adaptive by design** — compact through extra-large windows, multi-pane layouts, foldables, resizable windows, and edge-to-edge behavior.
 - **Accessibility-first** — contrast, touch targets, focus, keyboard, semantics, text scaling, localization, and reduced motion.
@@ -245,14 +247,17 @@ DO:
 .
 ├── SKILL.md
 ├── skill-files.txt
+├── skill-files.sha256
 ├── references/
 │   ├── accessibility.md
 │   ├── adaptive-design.md
 │   ├── anti-patterns.md
 │   ├── color-system.md
 │   ├── component-selection.md
+│   ├── expressiveui-swiftui.md
 │   ├── feedback-and-overlays.md
 │   ├── forms-and-input.md
+│   ├── implementation-examples.md
 │   ├── m3-expressive.md
 │   ├── motion.md
 │   ├── navigation.md
@@ -261,6 +266,9 @@ DO:
 │   └── typography.md
 ├── tests/
 │   ├── cases/
+│   ├── fixtures/
+│   ├── grade_responses.py
+│   ├── update_checksums.py
 │   └── validate_skill.py
 ├── install.sh
 ├── install.ps1
@@ -290,7 +298,7 @@ By default, the universal installer places the skill in the global skill locatio
 
 The installer is filesystem-only. It does **not** install, configure, authenticate, or launch any AI agent.
 
-> **Security note:** Piping a remote script directly into a shell is convenient, but review the script first when that matters for your environment. The clone-and-run method below is easier to inspect and pin to a specific commit or release.
+> **Security note:** Piping a remote script directly into a shell is convenient, but review the script first when that matters for your environment. The clone-and-run method below is easier to inspect, and pinning `MD3_SKILL_REF` to a tag or commit makes the result reproducible.
 
 ### Supported agents
 
@@ -309,7 +317,7 @@ Every destination receives the same portable skill package: `SKILL.md` plus its 
 ### Clone and install
 
 ``` bash
-git clone https://github.com/skydashnet/material-design-3-ui-skill.git
+git clone https://github.com/TaigaShinohara/material-design-3-ui-skill.git
 cd material-design-3-ui-skill
 ./install.sh
 ```
@@ -317,7 +325,7 @@ cd material-design-3-ui-skill
 Windows:
 
 ``` powershell
-git clone https://github.com/skydashnet/material-design-3-ui-skill.git
+git clone https://github.com/TaigaShinohara/material-design-3-ui-skill.git
 cd material-design-3-ui-skill
 .\install.ps1
 ```
@@ -416,19 +424,24 @@ The agent should then apply the rules from `SKILL.md` instead of relying on a va
 
 ## Testing and regression checks
 
-The repository includes both static validation and behavioral evaluation fixtures.
+Two layers, with different guarantees:
 
-Run the static validator:
+1. **Static validation** (runs in CI): `python tests/validate_skill.py` checks frontmatter, version/changelog consistency, reference routing, the manifest and `skill-files.sha256`, installer coverage, content hygiene (no collapsed lists, English-only references), and that the response grader behaves correctly on known-good and known-bad fixtures. It proves the *package* is consistent. It does **not** prove an agent follows the skill.
+2. **Behavioral evaluation** (run by you, with any model): each case in `tests/cases/` has a prompt and machine-checkable criteria. Save the agent's responses as `<case-name>.md` in a directory and run:
 
 ``` bash
-python tests/validate_skill.py
+python tests/grade_responses.py responses/with-skill --baseline responses/without-skill
 ```
 
-It checks the skill frontmatter, reference routing, package manifest, installer coverage, repository guardrails, and evaluation fixtures.
-
-`tests/cases/` contains behavioral scenarios for settings, dashboards, adaptive navigation, form validation, M3 Expressive restraint, and fake-Material audits. These cases are designed to catch regressions in **agent decisions**, not merely Markdown formatting.
+Compare the skill-on and skill-off scores to see whether the skill changes behavior. The pattern checks are a fast screen for obvious regressions; apply the manual rubric in `tests/README.md` before drawing conclusions. After editing any packaged file, run `python tests/update_checksums.py`.
 
 GitHub Actions runs the static validator and Bash syntax checks on pushes and pull requests.
+
+## Known limitations
+
+- Behavioral results from this repository are not published yet; the grader is a harness, not evidence of effectiveness.
+- `references/expressiveui-swiftui.md` summarises a third-party implementation and is not independently verified against the official spec.
+- Exact numeric values can go stale. The skill tells agents to verify or label them as unverified rather than assert them.
 
 ------------------------------------------------------------------------
 
@@ -601,11 +614,3 @@ You may use, copy, modify, merge, publish, and distribute this project under the
 This is an **unofficial community project** and is not affiliated with, endorsed by, or sponsored by Google.
 
 Material Design, Material You, Android, and related names are trademarks or products of their respective owners. Official Google documentation remains the source of truth.
-
-------------------------------------------------------------------------
-
-## Make AI-generated Material UI actually behave like Material
-
-If this skill helps your workflow, consider starring the repository and contributing improvements as Material Design 3 continues to evolve.
-
-**Design the system—not just the screenshot.**

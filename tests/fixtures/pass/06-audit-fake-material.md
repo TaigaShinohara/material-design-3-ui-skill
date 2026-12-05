@@ -1,0 +1,1 @@
+Problems: every section is a card; all actions are pill shapes; chips are misused for navigation, use a navigation bar instead; primary color is overused; bounce animation is decorative motion. Required corrections: containment, navigation. Optional refinement: shape variety. Recommend surfaceContainer roles and a list.

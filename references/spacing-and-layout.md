@@ -11,6 +11,18 @@ Use this reference for grouping, alignment, density, readable widths, safe areas
 - Density should follow the task; do not force identical spacing everywhere.
 - Keep interaction targets large even when visible icons are small.
 
+## Density
+
+- Default density is the baseline; compact density is for data-heavy, pointer-driven surfaces only.
+- Reducing density must not reduce the interactive target below the platform minimum (see `references/accessibility.md`); shrink visual padding, keep the hit area.
+- Do not apply compact density to touch-first mobile forms.
+
+## Direction and localization
+
+- Use start/end, not left/right, for padding, alignment, and icon placement.
+- Mirror directional icons and layout (back arrows, progress, navigation order) in RTL; do not mirror media controls, clocks, or logos.
+- Leave room for 30–40% longer strings; avoid fixed widths on labelled controls.
+
 ## Layout
 
 Start from content and task hierarchy.
@@ -26,7 +38,14 @@ Start from content and task hierarchy.
 
 ## Wide-window behavior
 
-Additional width should improve: - context, - comparison, - navigation persistence, - productivity, - preview/detail relationships, - supporting information.
+Additional width should improve:
+
+- context
+- comparison
+- navigation persistence
+- productivity
+- preview/detail relationships
+- supporting information
 
 It should not simply increase line length or empty horizontal padding.
 

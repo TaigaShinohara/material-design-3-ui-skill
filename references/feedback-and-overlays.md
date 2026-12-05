@@ -13,7 +13,11 @@ Use for brief non-blocking feedback tied to a recent event.
 
 ## Dialog
 
-Use when interruption is justified by: - a blocking decision, - confirmation with meaningful consequences, - a focused task that cannot remain inline.
+Use when interruption is justified by:
+
+- a blocking decision
+- confirmation with meaningful consequences
+- a focused task that cannot remain inline
 
 Avoid dialogs for routine explanations or low-value acknowledgements.
 
@@ -51,7 +55,11 @@ The rules that change the result:
 
 ## Empty states
 
-Explain: 1. what the state means, 2. whether it is expected, 3. the next useful action when one exists.
+Explain:
+
+1. what the state means
+2. whether it is expected
+3. the next useful action when one exists
 
 Do not fill empty states with decorative content that obscures recovery.
 

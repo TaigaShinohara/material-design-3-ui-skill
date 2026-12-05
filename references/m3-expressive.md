@@ -29,13 +29,23 @@ M3 Expressive extends Material 3. It is not a separate excuse to ignore M3 seman
 
 ## Candidate expressive patterns
 
-Depending on current platform support: - button groups, - split buttons, - floating toolbars, - expressive list items, - richer shape families, - emphasized typography, - updated loading/progress experiences, - shape-morphing interactions.
+Depending on current platform support:
+
+- button groups
+- split buttons
+- floating toolbars
+- expressive list items
+- richer shape families
+- emphasized typography
+- updated loading/progress experiences
+- shape-morphing interactions
 
 Verify implementation-library support before naming an exact API.
 
-## Proven expressive specifics (ExpressiveUI)
+## Implementation-derived specifics (ExpressiveUI, third-party)
 
-For concrete, shipping-proven values and behaviour for the patterns above, read
+For concrete values and behaviour taken from one open-source implementation (verify
+before quoting as spec), read
 `references/expressiveui-swiftui.md`. The load-bearing ideas, in short:
 
 - **Morphing loading indicator** — 7 shapes in Material's order, rotation and morph
@@ -53,6 +63,12 @@ For concrete, shipping-proven values and behaviour for the patterns above, read
 
 ## Restraint test
 
-Ask: 1. What deserves the user’s attention first? 2. Which one or two expressive levers best reinforce that priority? 3. Can routine content remain calmer? 4. Does the UI remain understandable if expressive decoration is reduced? 5. Does accessibility remain intact?
+Ask:
+
+1. What deserves the user’s attention first?
+2. Which one or two expressive levers best reinforce that priority?
+3. Can routine content remain calmer?
+4. Does the UI remain understandable if expressive decoration is reduced?
+5. Does accessibility remain intact?
 
 If everything is expressive, nothing is emphasized.

@@ -54,4 +54,9 @@ Reject or revise designs with these patterns unless a strong product requirement
 
 ## Audit response
 
-When identifying an anti-pattern: 1. name the underlying problem, 2. explain the user or system consequence, 3. recommend the semantic M3 alternative, 4. distinguish required correction from optional refinement.
+When identifying an anti-pattern:
+
+1. name the underlying problem
+2. explain the user or system consequence
+3. recommend the semantic M3 alternative
+4. distinguish required correction from optional refinement

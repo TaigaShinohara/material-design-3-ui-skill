@@ -26,13 +26,54 @@ Color must communicate semantic role and hierarchy. Do not assign colors to comp
 
 ### Surface
 
-Use the surface family to establish routine container hierarchy: - `surface` - `surfaceDim` - `surfaceBright` - `surfaceContainerLowest` - `surfaceContainerLow` - `surfaceContainer` - `surfaceContainerHigh` - `surfaceContainerHighest` - `onSurface` - `onSurfaceVariant` - `outline` - `outlineVariant`
+Use the surface family to establish routine container hierarchy:
+
+- `surface`
+- `surfaceDim`
+- `surfaceBright`
+- `surfaceContainerLowest`
+- `surfaceContainerLow`
+- `surfaceContainer`
+- `surfaceContainerHigh`
+- `surfaceContainerHighest`
+- `onSurface`
+- `onSurfaceVariant`
+- `outline`
+- `outlineVariant`
 
 Prefer surface-role changes, spacing, and containment over inventing arbitrary gray cards.
+
+### Extended roles
+
+Use these only when the design genuinely needs them:
+
+- `primaryFixed`, `primaryFixedDim`, `onPrimaryFixed`, `onPrimaryFixedVariant` (and the secondary/tertiary equivalents): fixed accents that keep the same tone in light and dark theme. Use for content that must not change with theme, not as a general palette.
+- `inverseSurface`, `inverseOnSurface`, `inversePrimary`: high-contrast inverted surfaces such as snackbars.
+- `scrim`: the dimming layer behind modal surfaces. `shadow`: shadow colour only; never a fill.
+- `surfaceTint`: tint source for tonal elevation in older/compat implementations; prefer `surfaceContainer*` roles for new work.
+- Warning and success have no standard M3 role. Define them as custom roles (with their own `on*` and container pairs) generated through the same tonal process; do not borrow `error` or `tertiary` for them.
 
 ### Error
 
 Use `error`, `onError`, `errorContainer`, and `onErrorContainer` for actual error or destructive semantics. Do not use error colors merely to attract attention.
+
+## Contrast levels
+
+Generated schemes come in standard, medium, and high contrast. Support the user's system contrast preference where the platform exposes it, and test the high-contrast scheme for custom roles too.
+
+## State layers
+
+Interaction state is a translucent overlay of the content colour (`onSurface`, `onPrimary`, and so on) on the container, not a hand-picked darker colour. Reference opacities:
+
+| State | Overlay opacity |
+|---|---|
+| Hover | 8% |
+| Focus | 10% |
+| Pressed | 10% |
+| Dragged | 16% |
+| Disabled | content 38%, container 12% (of `onSurface`) |
+
+Verify against the current state-layer spec before quoting exact values in a handoff. Focus must remain visible beyond the overlay (a focus indicator, not only a tint).
 
 ## Rules
 

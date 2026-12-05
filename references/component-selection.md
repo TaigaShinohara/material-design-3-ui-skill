@@ -53,7 +53,11 @@ Do not use chips for primary navigation or as a universal replacement for button
 - **Carousel** — horizontally browsable collection where adjacent preview is useful.
 - **Surface** — semantic base for custom containers.
 
-Card variants: - filled: tonal containment, - elevated: stronger functional separation, - outlined: grouping with minimal tonal/elevation weight.
+Card variants:
+
+- filled: tonal containment
+- elevated: stronger functional separation
+- outlined: grouping with minimal tonal/elevation weight
 
 Prefer list items over individually carding every row.
 
@@ -81,10 +85,10 @@ Every input requires a clear label or accessible name. Error text should explain
 
 Do not use a dialog for routine information that can remain inline. Do not stack modal surfaces.
 
-## Expressive variants — proven distinctions (ExpressiveUI)
+## Expressive variants — distinctions from a third-party implementation (ExpressiveUI)
 
-Read `references/expressiveui-swiftui.md` before specifying these; the distinctions
-that decide selection:
+Optional: for SwiftUI work read `references/expressiveui-swiftui.md` (third-party,
+partly unverified) before specifying these. The distinctions that decide selection:
 
 - **Segmented buttons vs connected button group** — segmented = outlined, shared border,
   checkmark + `secondaryContainer` selection, no press size change. Connected = filled
@@ -100,4 +104,11 @@ that decide selection:
 
 ## Component decision test
 
-Before choosing a component, ask: 1. Is this navigation, action, selection, input, content, or feedback? 2. Is the state immediate or transactional? 3. What is its emphasis relative to nearby controls? 4. Does an established M3/platform control already solve it? 5. What are its disabled, focus, pressed, selected, loading, and error states? 6. Can it be operated and understood accessibly?
+Before choosing a component, ask:
+
+1. Is this navigation, action, selection, input, content, or feedback?
+2. Is the state immediate or transactional?
+3. What is its emphasis relative to nearby controls?
+4. Does an established M3/platform control already solve it?
+5. What are its disabled, focus, pressed, selected, loading, and error states?
+6. Can it be operated and understood accessibly?

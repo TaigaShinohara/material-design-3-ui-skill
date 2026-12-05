@@ -34,7 +34,12 @@ Use this reference for forms, text fields, settings, validation, selection, and 
 
 Independent switches normally apply immediately.
 
-Use explicit Save/Apply when: - multiple fields form one transaction, - changes require review before commitment, - server or domain behavior makes immediate application inappropriate, - cancellation/reversion is a meaningful part of the task.
+Use explicit Save/Apply when:
+
+- multiple fields form one transaction
+- changes require review before commitment
+- server or domain behavior makes immediate application inappropriate
+- cancellation/reversion is a meaningful part of the task
 
 ## Keyboard and IME
 

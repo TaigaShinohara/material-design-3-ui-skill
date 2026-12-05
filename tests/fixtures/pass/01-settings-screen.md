@@ -1,0 +1,1 @@
+Use a list of rows with switches (role onSurface labels, onSurfaceVariant supporting text) on a surface background. Each switch applies immediately, so there is no Save button. Targets are 48dp; focus, pressed, disabled and loading states are defined.
