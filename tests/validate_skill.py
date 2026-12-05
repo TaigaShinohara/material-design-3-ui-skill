@@ -25,8 +25,8 @@ frontmatter_match = re.match(r"^---\n(.*?)\n---\n", text, re.S)
 require(frontmatter_match is not None, "SKILL.md frontmatter is malformed")
 
 frontmatter = frontmatter_match.group(1) if frontmatter_match else ""
-require(re.search(r"(?m)^name:\s*material-design-3-ui\s*$", frontmatter) is not None,
-        "SKILL.md name must be material-design-3-ui")
+require(re.search(r"(?m)^name:\s*material-design-3-ui-skill\s*$", frontmatter) is not None,
+        "SKILL.md name must be material-design-3-ui-skill")
 version_match = re.search(r"(?m)^\s*version:\s*(\d+\.\d+\.\d+)\s*$", frontmatter)
 require(version_match is not None, "SKILL.md frontmatter must declare a semantic version")
 version = version_match.group(1) if version_match else ""

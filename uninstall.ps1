@@ -1,5 +1,5 @@
 $ErrorActionPreference = "Stop"
-$SkillId = "material-design-3-ui"
+$SkillId = "material-design-3-ui-skill"
 $HomeDir = [Environment]::GetFolderPath("UserProfile")
 $OpenClawRoot = if ($env:OPENCLAW_STATE_DIR) { $env:OPENCLAW_STATE_DIR } else { Join-Path $HomeDir ".openclaw" }
 

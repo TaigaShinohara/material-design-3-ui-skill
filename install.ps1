@@ -15,7 +15,7 @@ $Repo = if ($env:MD3_SKILL_REPO) { $env:MD3_SKILL_REPO } else { "TaigaShinohara/
 $Ref = if ($env:MD3_SKILL_REF) { $env:MD3_SKILL_REF } else { "main" }
 if ($Repo -notmatch '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$') { throw "Invalid MD3_SKILL_REPO (expected owner/name): $Repo" }
 if ($Ref -notmatch '^[A-Za-z0-9._/-]+$') { throw "Invalid MD3_SKILL_REF: $Ref" }
-$SkillId = "material-design-3-ui"
+$SkillId = "material-design-3-ui-skill"
 $HomeDir = [Environment]::GetFolderPath("UserProfile")
 
 if (-not $HomeDir) { throw "Could not determine the user home directory." }
@@ -106,8 +106,8 @@ try {
     }
 
     $sourceText = Get-Content -LiteralPath $Source -Raw
-    if ($sourceText -notmatch '(?m)^name:\s*material-design-3-ui\s*$') {
-        throw "Package does not contain the expected material-design-3-ui SKILL.md."
+    if ($sourceText -notmatch '(?m)^name:\s*material-design-3-ui-skill\s*$') {
+        throw "Package does not contain the expected material-design-3-ui-skill SKILL.md."
     }
 
     $packageFiles = @(

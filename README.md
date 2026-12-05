@@ -36,7 +36,7 @@ irm https://raw.githubusercontent.com/TaigaShinohara/material-design-3-ui-skill/
 
 ## What this skill changes
 
-| Without a design skill             | With `material-design-3-ui`                         |
+| Without a design skill             | With `material-design-3-ui-skill`                         |
 |------------------------------------|-----------------------------------------------------|
 | “Make it look Material”            | Start from user goal, hierarchy, and semantics      |
 | Rounded cards everywhere           | Use containment only when it has a purpose          |
@@ -304,13 +304,13 @@ The installer is filesystem-only. It does **not** install, configure, authentica
 
 | Agent              | Global installation used by this project                          |
 |--------------------|-------------------------------------------------------------------|
-| Claude Code        | `~/.claude/skills/material-design-3-ui/`                          |
-| OpenAI Codex       | `~/.agents/skills/material-design-3-ui/`                          |
-| Google Antigravity | `~/.gemini/config/skills/material-design-3-ui/`                   |
-| Kiro               | `~/.kiro/skills/material-design-3-ui/`                            |
-| OpenCode           | `~/.config/opencode/skills/material-design-3-ui/`                 |
-| Hermes Agent       | `~/.hermes/skills/material-design-3-ui/`                          |
-| OpenClaw           | `${OPENCLAW_STATE_DIR:-~/.openclaw}/skills/material-design-3-ui/` |
+| Claude Code        | `~/.claude/skills/material-design-3-ui-skill/`                          |
+| OpenAI Codex       | `~/.agents/skills/material-design-3-ui-skill/`                          |
+| Google Antigravity | `~/.gemini/config/skills/material-design-3-ui-skill/`                   |
+| Kiro               | `~/.kiro/skills/material-design-3-ui-skill/`                            |
+| OpenCode           | `~/.config/opencode/skills/material-design-3-ui-skill/`                 |
+| Hermes Agent       | `~/.hermes/skills/material-design-3-ui-skill/`                          |
+| OpenClaw           | `${OPENCLAW_STATE_DIR:-~/.openclaw}/skills/material-design-3-ui-skill/` |
 
 Every destination receives the same portable skill package: `SKILL.md` plus its progressive-disclosure `references/` files.
 
@@ -394,7 +394,7 @@ Windows symbolic links may require Developer Mode or appropriate privileges.
 .\uninstall.ps1
 ```
 
-The uninstaller only removes the `material-design-3-ui` skill directories at the supported global destinations.
+The uninstaller only removes the `material-design-3-ui-skill` skill directories at the supported global destinations.
 
 ------------------------------------------------------------------------
 
