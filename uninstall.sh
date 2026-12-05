@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SKILL_ID="material-design-3-ui"
+SKILL_ID="material-design-3-ui-skill"
 HOME_DIR="${HOME:?HOME is not set}"
 OPENCLAW_ROOT="${OPENCLAW_STATE_DIR:-${HOME_DIR}/.openclaw}"
 

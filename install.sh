@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO="${MD3_SKILL_REPO:-TaigaShinohara/material-design-3-ui-skill}"
 REF="${MD3_SKILL_REF:-main}"
-SKILL_ID="material-design-3-ui"
+SKILL_ID="material-design-3-ui-skill"
 MODE="all"
 FORCE=0
 LINK=0
@@ -171,8 +171,8 @@ else
   SOURCE="${PACKAGE_ROOT}/SKILL.md"
 fi
 
-if ! grep -Eq '^name:[[:space:]]*material-design-3-ui[[:space:]]*$' "$SOURCE"; then
-  echo "error: package does not contain the expected material-design-3-ui SKILL.md" >&2
+if ! grep -Eq '^name:[[:space:]]*material-design-3-ui-skill[[:space:]]*$' "$SOURCE"; then
+  echo "error: package does not contain the expected material-design-3-ui-skill SKILL.md" >&2
   exit 1
 fi
 

@@ -3,7 +3,7 @@ description: Design, redesign, review, or implement user interfaces using Google
 metadata:
   updated: 2026-12-05
   version: 1.2.0
-name: material-design-3-ui
+name: material-design-3-ui-skill
 ---
 
 # Material Design 3 UI/UX

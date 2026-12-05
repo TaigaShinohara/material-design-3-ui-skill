@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 The project follows semantic versioning for changes to the skill’s operational behavior.
 
+## Unreleased
+
+### 変更（スキル名の統一）
+- スキル名の規則を「単語の区切りは `-`、末尾は `-skill`、名前から用途が分かること」に統一した。`name`・ディレクトリ名・参照を次のとおり改名。
+  - `material-design-3-ui` → `material-design-3-ui-skill`
+- 導入済みの旧名フォルダは残るため、手動で削除するか skills-updater（旧名の自動削除に対応）で更新する。
+
 ## [1.2.0] - 2026-12-05
 
 ### Added
