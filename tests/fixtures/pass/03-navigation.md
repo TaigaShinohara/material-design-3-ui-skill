@@ -1,0 +1,1 @@
+Compact uses a navigation bar; medium uses a navigation rail; expanded uses a navigation drawer. Destination order is identical at every size and the selected destination is preserved. Tabs appear only as peer views within a destination.

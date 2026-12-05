@@ -1,0 +1,1 @@
+Use one or two focal moments, such as the project hero and the add action, because they improve hierarchy. Routine lists stay calm. Buttons keep component recognition. Respect reduced motion and accessibility.

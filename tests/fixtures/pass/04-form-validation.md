@@ -1,0 +1,1 @@
+Name and email use outlined text fields with a persistent label. The password field is secure with a visibility toggle. Date of birth uses a date picker. Terms use a checkbox with a 48dp target. Errors show an icon and text message next to the field and are announced to screen readers via semantics. Entered data is preserved after errors. Submit is a filled button.

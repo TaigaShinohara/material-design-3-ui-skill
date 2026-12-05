@@ -11,7 +11,14 @@ asserting exact numbers in a handoff.
 
 Motion must communicate.
 
-Use it to: - connect origin and destination, - explain hierarchy changes, - acknowledge input, - reveal or hide content, - preserve continuity during navigation, - preserve continuity during adaptive layout changes.
+Use it to:
+
+- connect origin and destination
+- explain hierarchy changes
+- acknowledge input
+- reveal or hide content
+- preserve continuity during navigation
+- preserve continuity during adaptive layout changes
 
 ## Rules
 
@@ -148,9 +155,9 @@ numbers from memory: take them from the current library's motion scheme, and che
 current release notes for API stability before using Expressive APIs in production —
 not every Expressive API is stable.
 
-### The six named springs (Expressive scheme, proven values)
+### The six named springs (Expressive scheme; values from ExpressiveUI)
 
-Where no library motion scheme exists (SwiftUI, web, custom), use the six named springs
+Where no library motion scheme exists (SwiftUI, web, custom) and the platform library cannot be consulted, use the six named springs
 distilled from ExpressiveUI (`references/expressiveui-swiftui.md` §1, sourced from
 `ExpressiveMotionTokens`). Components ask for a spring **by role**, never tune their own:
 
@@ -168,7 +175,11 @@ and ~3× faster.** Running a colour change at the movement spring's rate makes t
 read as fading — the single most common reason an M3 imitation feels soft. Conversely,
 never let a colour/opacity change overshoot.
 
-Expressive motion may add personality through spring behavior, shape changes, or stronger transitions, but it should still explain: - what changed, - where content came from, - what the user’s action affected.
+Expressive motion may add personality through spring behavior, shape changes, or stronger transitions, but it should still explain:
+
+- what changed
+- where content came from
+- what the user’s action affected
 
 If removing the animation makes the interaction incomprehensible, the static states are under-designed.
 

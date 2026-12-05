@@ -1,28 +1,37 @@
-# ExpressiveUI — M3 Expressive 実装ノウハウ（SwiftUI 実証済み部品集）
+# ExpressiveUI — M3 Expressive Implementation Notes (SwiftUI)
 
-Use this reference when:
-- implementing M3 / M3 Expressive on **iOS / SwiftUI** (where no official Material library exists),
+> **Status: third-party, partly unverified.** This file distils one open-source
+> implementation, not Google's specification. Values marked as spec tokens elsewhere in
+> this skill (for example the motion tables in `references/motion.md`) were checked against
+> m3.material.io; the component geometry and timing here were **not** independently
+> re-verified. Treat them as a strong starting point, and when a handoff states an exact
+> number, say "from ExpressiveUI" or re-verify it against the official page first.
+
+Use this reference only when:
+
+- implementing M3 / M3 Expressive on **iOS / SwiftUI** (no official Material library exists),
 - specifying the expressive **loading indicator, wavy progress, button groups, split button,
-  FAB menu, segmented menu, or carousel** on any platform — the token values and behaviour
-  rules here are platform-independent,
+  FAB menu, segmented menu, or carousel** and no platform library provides them,
 - a design "looks Material-ish" but feels wrong — check the failure notes (§11) first.
+
+Do **not** load it for Android/Compose work (use the official `MotionScheme` and component
+APIs) or for routine M3 reviews.
 
 ## Source and licence
 
 - **ExpressiveUI** — https://github.com/edenkollcinaku/ExpressiveUI
-  Material 3 Expressive components for SwiftUI, extracted from a shipping app
-  (Pixel Habit Tracker). Checked 2026-11-27 at commit `e6d1b42`, version line `0.x`,
-  requires **iOS 16 / macOS 13**, Swift Package:
+  Material 3 Expressive components for SwiftUI, extracted from a shipping app. Reviewed
+  against commit `e6d1b42` (version line `0.x`, 2026-11-27); requires **iOS 16 / macOS 13**.
+  Swift Package:
   `.package(url: "https://github.com/edenkollcinaku/ExpressiveUI.git", from: "0.1.0")`
+  Pre-1.0: pin an exact version and re-check this file when it changes.
 - Licence: the Swift implementation is **MIT**. The carousel keyline maths, the material
   shape builder (`RoundedPolygon` / `MaterialShapes` figures) and the cubic-bezier solver
   are ports of Google / AOSP code under **Apache-2.0** — if you copy *code* from those
-  parts into a project, carry the repo's `NOTICE` attribution with it. Token values and
-  behaviour rules (everything in this file) are published spec numbers, free to use.
-- Introduced to this workspace by X post 2126165114843984030 (@protoduct_ai, 2026-11-27).
-- **Governing principle of the library, adopt it everywhere:** every measurement is
-  traced back to the token it comes from, never eyeballed from a screenshot. If a value
-  in a handoff cannot name its token, it is a guess.
+  parts into a project, carry the repo's `NOTICE` attribution with it.
+- **Principle worth adopting everywhere:** every measurement should trace back to the
+  token it comes from, never be eyeballed from a screenshot. If a value in a handoff
+  cannot name its token, it is a guess.
 
 ## 1. The six springs — spatial vs effects (most important takeaway)
 

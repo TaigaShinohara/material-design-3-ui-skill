@@ -4,17 +4,40 @@ Use this reference for every design review. Accessibility is a release requireme
 
 ## Interaction targets
 
-For Android-oriented touch interfaces, target at least `48dp × 48dp` for interactive touch areas.
+Use the target of the platform you are designing for:
 
-A visible icon may be smaller while its hit target remains large enough.
+| Platform / standard | Minimum interactive target |
+|---|---|
+| Android / Material | `48dp × 48dp` |
+| iOS (Human Interface Guidelines) | `44pt × 44pt` |
+| Web, WCAG 2.2 SC 2.5.8 (AA) | `24 × 24 CSS px`, or sufficient spacing between smaller targets |
+| Web, WCAG 2.2 SC 2.5.5 (AAA) | `44 × 44 CSS px` |
+
+For web UIs that follow Material, prefer `48px` for touch and keep `24px` as the hard floor.
+
+A visible icon may be smaller while its hit target remains large enough. Keep adjacent targets separated so one touch cannot hit two controls.
 
 ## Contrast
 
 Use current platform/WCAG-aligned guidance as the source of truth.
 
-Planning targets: - normal/small text: at least `4.5:1`, - large text and meaningful non-text graphics: at least `3:1`.
+Planning targets:
+
+- normal/small text: at least `4.5:1`
+- large text and meaningful non-text graphics: at least `3:1`
 
 Verify actual theme combinations rather than assuming token usage guarantees sufficient contrast after brand customization.
+
+## WCAG 2.2 additions
+
+SC 2.4.11, 2.5.8, and 3.3.8 were confirmed as Level AA against w3.org (2026-12-05). 2.5.7 and 3.3.7 were not re-checked here.
+
+Aim for WCAG 2.2 AA. The 2.2 additions that most often affect Material UIs are:
+
+- focus must not be fully hidden by sticky bars, sheets, or snackbars (SC 2.4.11),
+- any drag interaction (sliders, reorder, carousels) needs a non-drag alternative (SC 2.5.7),
+- authentication must not require a cognitive test; allow paste and password managers (SC 3.3.8),
+- do not make users re-enter information already provided in the same flow (SC 3.3.7).
 
 ## Semantics
 
@@ -55,4 +78,15 @@ Verify actual theme combinations rather than assuming token usage guarantees suf
 
 ## Accessibility review
 
-Before approval, verify: - touch targets, - contrast, - focus visibility/order, - accessible names, - screen-reader semantics, - keyboard operation, - text scaling, - localization, - non-color state communication, - reduced motion.
+Before approval, verify:
+
+- touch targets
+- contrast
+- focus visibility/order
+- accessible names
+- screen-reader semantics
+- keyboard operation
+- text scaling
+- localization
+- non-color state communication
+- reduced motion

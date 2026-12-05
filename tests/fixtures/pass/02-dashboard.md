@@ -1,0 +1,1 @@
+Compact: one column of KPI summaries. Expanded: two panes with comparison. Bound the readable width with a max-width. Surfaces use surfaceContainer and onSurface roles, spacing instead of cards. Dense regions stay calm even with Expressive. Keyboard focus order and visible focus are specified for desktop.

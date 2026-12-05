@@ -1,8 +1,8 @@
 ---
 description: Design, redesign, review, or implement user interfaces using Google Material Design 3 (M3), Material You, and optional Material 3 Expressive principles. Use for UI/UX screens, app flows, design systems, component selection, theming, responsive/adaptive layouts, accessibility audits, Figma-ready specifications, or developer handoff where Material Design 3 is required.
 metadata:
-  updated: 2026-10-01
-  version: 1.1.1
+  updated: 2026-12-05
+  version: 1.2.0
 name: material-design-3-ui
 ---
 
@@ -26,6 +26,16 @@ M3 Expressive is optional. Use it to strengthen hierarchy, usability, recognitio
 4.  Verify current official guidance before asserting exact dimensions, dependency versions, experimental API names, or recently changed behavior.
 5.  Do not silently mix Material 2 rules into Material 3.
 6.  Pixel and Google-app screenshots are examples, not the specification.
+
+### When you cannot verify
+
+Exact numbers (dimensions, opacities, durations, API names, versions) are the most likely content to be stale. Handle them in this order:
+
+1. If web access is available, check the official page and cite which one.
+2. If not, use the value from the reference file, and label it **"unverified — from skill reference, last checked <date in that file>"**.
+3. If the reference has no value, give the principle and say the exact number needs verification. Never invent one.
+
+Third-party material (for example `references/expressiveui-swiftui.md`) is always labelled as third-party.
 
 ## Core rules
 
@@ -77,7 +87,8 @@ Load only the references needed for the current task. Do not read every referenc
 | Transitions, feedback animation, shape morphing         | `references/motion.md`                |
 | Material 3 Expressive                                   | `references/m3-expressive.md`         |
 | Final audit / suspicious “Material-looking” UI          | `references/anti-patterns.md`         |
-| SwiftUI / iOS implementation, expressive loading & wavy progress, button groups, split button, FAB menu, segmented menu, carousel, proven token values & failure notes (ExpressiveUI) | `references/expressiveui-swiftui.md` |
+| Actual code (Compose, web CSS) or a handoff-to-code sanity check | `references/implementation-examples.md` |
+| SwiftUI / iOS only: expressive loading & wavy progress, button groups, split button, FAB menu, carousel (third-party, partly unverified) | `references/expressiveui-swiftui.md` |
 
 For a broad end-to-end design, load the references incrementally as decisions require them. Always include the accessibility reference before final approval.
 
@@ -160,16 +171,18 @@ Before delivering a design, score each applicable category `0`, `1`, or `2`.
 - `1` = partially correct / needs refinement
 - `2` = ready
 
-| Category              | Check                                                        |
-|-----------------------|--------------------------------------------------------------|
-| Task clarity          | Primary user goal and action are obvious                     |
-| Information hierarchy | Grouping and emphasis are coherent                           |
-| Component semantics   | Controls match their actual behavior                         |
-| Token discipline      | Semantic roles are used consistently                         |
-| Adaptive behavior     | Layout improves across relevant windows                      |
-| States & feedback     | Important states and recovery are covered                    |
-| Accessibility         | Targets, contrast, semantics, focus, scaling, reduced motion |
-| Expressive restraint  | Expression improves hierarchy without creating noise         |
+| Category              | `2` (ready) requires all of                                                                                  |
+|-----------------------|-------------------------------------------------------------------------------------------------------------|
+| Task clarity          | One primary action per region is named; secondary and destructive actions are visually and spatially distinct |
+| Information hierarchy | Groups are justified without relying on cards; emphasis follows task priority, not decoration               |
+| Component semantics   | Every control is mapped to a named M3 component/variant, and its behavior (immediate vs transactional) matches |
+| Token discipline      | No literal color/size in screen specs; every color is a role with its `on*` pair                            |
+| Adaptive behavior     | Behavior is defined for at least compact and expanded windows; navigation form and pane changes are specified |
+| States & feedback     | Each interactive element lists default/focus/pressed/disabled; loading, empty, and error each have a recovery path |
+| Accessibility         | Targets meet the platform minimum, contrast is checked on real pairs, names/focus/keyboard/scaling/reduced motion are covered |
+| Expressive restraint  | At most one or two expressive levers per screen, and the design still works with them removed (or: N/A when Expressive is not used) |
+
+Score `1` when the category is addressed but at least one condition above is missing; score `0` when it is absent or contradicted. Name the missing condition for every score below `2`. Mark a category `N/A` only when it truly does not apply (for example, adaptive behavior for a fixed-size widget).
 
 A design with any `0` in **component semantics**, **states & feedback**, or **accessibility** is not ready for approval.
 
@@ -226,7 +239,7 @@ Do not hardcode library version numbers into generated implementation unless the
 
 ### SwiftUI / iOS
 
-There is no official Material library for SwiftUI. Read `references/expressiveui-swiftui.md` before implementing M3 there — it carries the proven know-how of **ExpressiveUI** (MIT, https://github.com/edenkollcinaku/ExpressiveUI), a shipping-app component set that rebuilds M3 Expressive controls from the spec's own tokens:
+There is no official Material library for SwiftUI. Read `references/expressiveui-swiftui.md` before implementing M3 Expressive there. It summarises **ExpressiveUI** (MIT, https://github.com/edenkollcinaku/ExpressiveUI), a third-party SwiftUI component set. Its numbers are not independently verified, so label them as such in handoffs. Its transferable principles:
 
 - Rebuild the control's geometry, colour roles and motion; never just tint the stock iOS control.
 - Keep call sites ordinary SwiftUI via style protocols (`.toggleStyle(.expressive)`, `.buttonStyle(.expressive)`) so native accessibility comes for free.

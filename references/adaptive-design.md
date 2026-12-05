@@ -59,4 +59,12 @@ Change navigation presentation when space and ergonomics justify it while preser
 
 ## Review matrix
 
-Test at minimum: - just below a breakpoint, - exactly at/just above it, - narrow landscape, - wide window, - text scaling, - keyboard/IME visible, - pointer and keyboard input where relevant.
+Test at minimum:
+
+- just below a breakpoint
+- exactly at/just above it
+- narrow landscape
+- wide window
+- text scaling
+- keyboard/IME visible
+- pointer and keyboard input where relevant
