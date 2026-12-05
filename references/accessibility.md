@@ -30,6 +30,8 @@ Verify actual theme combinations rather than assuming token usage guarantees suf
 
 ## WCAG 2.2 additions
 
+SC 2.4.11, 2.5.8, and 3.3.8 were confirmed as Level AA against w3.org (2026-12-05). 2.5.7 and 3.3.7 were not re-checked here.
+
 Aim for WCAG 2.2 AA. The 2.2 additions that most often affect Material UIs are:
 
 - focus must not be fully hidden by sticky bars, sheets, or snackbars (SC 2.4.11),

@@ -92,7 +92,7 @@ Expose roles as tokens (names follow the `--md-sys-*` convention used by Materia
   background: currentColor; opacity: 0; pointer-events: none;
 }
 .btn-filled:hover::before { opacity: .08; }
-.btn-filled:is(:focus-visible, :active)::before { opacity: .10; }
+.btn-filled:is(:focus-visible, :active)::before { opacity: .12; }
 .btn-filled:focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {

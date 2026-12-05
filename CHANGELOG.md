@@ -17,6 +17,7 @@ The project follows semantic versioning for changes to the skill’s operational
 
 ### Changed
 
+- State-layer focus/pressed opacity corrected to 12% (verified against official Material Web tokens); WCAG 2.2 AA criteria checked against w3.org.
 - Installers read `MD3_SKILL_REPO` (default: this repository) instead of a hardcoded upstream, validate repo/ref input, and recommend pinning a release tag.
 - ExpressiveUI reference is now clearly labelled third-party and partly unverified; personal workspace notes removed; other files no longer call it "proven".
 - Fixed bullet and numbered lists that had collapsed onto single lines across the references.

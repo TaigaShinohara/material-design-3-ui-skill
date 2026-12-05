@@ -68,12 +68,12 @@ Interaction state is a translucent overlay of the content colour (`onSurface`, `
 | State | Overlay opacity |
 |---|---|
 | Hover | 8% |
-| Focus | 10% |
-| Pressed | 10% |
+| Focus | 12% |
+| Pressed | 12% |
 | Dragged | 16% |
 | Disabled | content 38%, container 12% (of `onSurface`) |
 
-Verify against the current state-layer spec before quoting exact values in a handoff. Focus must remain visible beyond the overlay (a focus indicator, not only a tint).
+Hover, focus, pressed, and dragged values were checked against the official Material Web system tokens (`md-sys-state`, design system v0.192, 2026-12-05); older M3 material and many third-party guides still list focus/pressed as 10%. The disabled values (38% content, 12% container) were not re-checked. Re-verify before quoting exact values in a handoff. Focus must remain visible beyond the overlay (a focus indicator, not only a tint).
 
 ## Rules
 
